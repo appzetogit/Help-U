@@ -103,7 +103,8 @@ temp_interactive_push.bat
 # ==========================================
 # Database / Local Storage Dumps
 # ==========================================
-data/
+/data/
+!Frontend/src/data/
 *.sqlite
 *.sqlite3
 *.db
