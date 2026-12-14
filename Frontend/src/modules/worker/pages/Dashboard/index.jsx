@@ -15,9 +15,9 @@ import DashboardSkeleton from '../../components/common/DashboardSkeleton';
 import StatsCards from './components/StatsCards';
 import PendingBookings from './components/PendingBookings';
 import TodayOverview from './components/TodayOverview';
+import { SOCKET_URL } from '../../../../utils/socketUrl';
 
 
-const SOCKET_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/api$/, '') || 'http://localhost:5000';
 
 const Dashboard = memo(() => {
   const navigate = useNavigate();

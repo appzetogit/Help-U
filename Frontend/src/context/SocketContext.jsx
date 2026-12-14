@@ -7,6 +7,7 @@ import { playNotificationSound, isSoundEnabled, playAlertRing } from '../utils/n
 import { registerFCMToken } from '../services/pushNotificationService';
 import { setBookingConfigCache } from '../hooks/useBookingConfig';
 import { FiMessageCircle } from 'react-icons/fi';
+import { SOCKET_URL } from '../utils/socketUrl';
 
 const SwipeableNotification = ({ t, data, onClick }) => {
   const x = useMotionValue(0);
@@ -68,7 +69,6 @@ const SwipeableNotification = ({ t, data, onClick }) => {
 
 const SocketContext = createContext(null);
 
-const SOCKET_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/api$/, '') || 'http://localhost:5000';
 
 // Per-tab guard so a socket reconnect storm does not fire the FCM save flow
 // (service-worker register → permission → getToken → POST backend) over and
@@ -136,7 +136,7 @@ export const SocketProvider = ({ children }) => {
     }
 
     // Use HTTP URL for socket.io client - it handles WS upgrade automatically
-    const socketBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/api$/, '') || 'http://localhost:5000';
+    const socketBaseUrl = SOCKET_URL;
 
     const newSocket = io(socketBaseUrl, {
       auth: {

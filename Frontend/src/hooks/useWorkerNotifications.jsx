@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import { toast } from 'react-hot-toast';
 import { playNotificationSound, isSoundEnabled } from '../utils/notificationSound';
+import { SOCKET_URL } from '../utils/socketUrl';
 
-const SOCKET_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/api$/, '') || 'http://localhost:5000';
 
 /**
  * Custom hook for worker real-time notifications

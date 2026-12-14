@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { io } from 'socket.io-client';
 import { configService } from '../services/configService';
+import { SOCKET_URL } from '../utils/socketUrl';
 
 const ConfigContext = createContext(null);
 
@@ -69,7 +70,6 @@ export const ConfigProvider = ({ children }) => {
     // Socket real-time synchronization
     let socket = null;
     try {
-      const SOCKET_URL = import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:5000';
       socket = io(SOCKET_URL, { transports: ['websocket', 'polling'], withCredentials: true });
       const applyUpdate = (data) => {
         if (!data) return;
